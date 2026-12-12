@@ -1,0 +1,14 @@
+{% extends 'blogs/base.html' %}
+{% block title %}登录 · 纸间博客{% endblock %}
+{% block content %}
+  <section class="form-page narrow">
+    <h1>登录</h1>
+    <form method="post" class="editor">
+      {% csrf_token %}
+      {{ form.as_div }}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="button" type="submit">登录</button>
+    </form>
+    <p>还没有账号？<a href="{% url 'signup' %}">注册</a></p>
+  </section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "chromium": "148.0.7778.96",
+  "admin_posts_created_in_browser": 2,
+  "guest_home_status": 200,
+  "guest_write_redirect": true,
+  "registration_publish_edit_logout_and_login": "passed",
+  "other_author_edit_get": 403,
+  "other_author_edit_post_with_csrf": 403,
+  "mobile_viewport_css_px": [
+    390,
+    844
+  ],
+  "mobile_horizontal_overflow": false,
+  "home_wall_time_ms": [
+    3.013,
+    2.05,
+    2.099,
+    1.955,
+    2.408
+  ],
+  "home_timing_scope": "Five local HTTP requests after startup, read response body, two posts, loopback, browser rendering excluded"
+}

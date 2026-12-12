@@ -1,0 +1,9 @@
+{% extends 'blogs/base.html' %}
+{% block title %}无权编辑 · 纸间博客{% endblock %}
+{% block content %}
+  <section class="form-page">
+    <h1>无权编辑</h1>
+    <p>每篇博客只能由它的作者编辑。</p>
+    <a href="{% url 'blogs:home' %}">返回公开文章</a>
+  </section>
+{% endblock %}

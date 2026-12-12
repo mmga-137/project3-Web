@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}纸间博客{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'blogs/site.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="{% url 'blogs:home' %}"><span class="mark" aria-hidden="true"></span>纸间博客</a>
+      <nav aria-label="主导航">
+        {% if user.is_authenticated %}
+          <span class="user-name">{{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="nav-link" type="submit">退出</button>
+          </form>
+          <a class="button compact" href="{% url 'blogs:new_post' %}">写博客</a>
+        {% else %}
+          <a class="nav-link" href="{% url 'login' %}">登录</a>
+          <a class="button compact" href="{% url 'signup' %}">注册</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    {% for message in messages %}
+      <div class="notice" role="status">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>纸间博客</span>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">管理后台</a>{% endif %}
+  </footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'blogs/base.html' %}
+{% block title %}{% if post %}编辑博客{% else %}写博客{% endif %} · 纸间博客{% endblock %}
+{% block content %}
+  <section class="form-page">
+    <a class="back-link" href="{% url 'blogs:home' %}">← 返回文章</a>
+    <h1>{% if post %}编辑博客{% else %}写博客{% endif %}</h1>
+    <form method="post" class="editor">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <div class="form-actions">
+        <button class="button" type="submit">{% if post %}保存修改{% else %}发布文章{% endif %}</button>
+        <a href="{% url 'blogs:home' %}">取消</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

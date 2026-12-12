@@ -1,0 +1,33 @@
+{% extends 'blogs/base.html' %}
+{% block content %}
+  <section class="hero" aria-labelledby="page-title">
+    <h1 id="page-title">博客文章</h1>
+    <p>按发布时间排列，从早到晚。</p>
+  </section>
+  <div class="journal">
+    {% for post in posts %}
+      <article class="entry" id="post-{{ post.pk }}">
+        <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'Y.m.d' }}</time>
+        <div class="entry-content">
+          <div class="entry-heading">
+            <h2>{{ post.title }}</h2>
+            {% if user.pk == post.owner_id %}
+              <a class="edit-link" href="{% url 'blogs:edit_post' post.pk %}" aria-label="编辑《{{ post.title }}》">编辑</a>
+            {% endif %}
+          </div>
+          <p class="byline">{{ post.owner.username }} · {{ post.date_added|date:'H:i' }}</p>
+          <div class="post-text">{{ post.text }}</div>
+        </div>
+      </article>
+    {% empty %}
+      <section class="empty">
+        <h2>还没有文章</h2>
+        {% if user.is_authenticated %}
+          <a href="{% url 'blogs:new_post' %}">写第一篇博客</a>
+        {% else %}
+          <a href="{% url 'signup' %}">注册后发表文章</a>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+{% endblock %}

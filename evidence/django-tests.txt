@@ -1,0 +1,47 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 10 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, blogs, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying blogs.0001_initial... OK
+test_admin_posts_belong_to_signed_in_admin (blogs.tests.BlogTests.test_admin_posts_belong_to_signed_in_admin) ... ok
+test_blank_title_is_rejected (blogs.tests.BlogTests.test_blank_title_is_rejected) ... ok
+test_guest_cannot_create_or_edit (blogs.tests.BlogTests.test_guest_cannot_create_or_edit) ... ok
+test_new_post_assigns_current_author (blogs.tests.BlogTests.test_new_post_assigns_current_author) ... ok
+test_other_user_cannot_open_or_submit_edit_form (blogs.tests.BlogTests.test_other_user_cannot_open_or_submit_edit_form) ... ok
+test_owner_can_edit_without_changing_ownership_or_date (blogs.tests.BlogTests.test_owner_can_edit_without_changing_ownership_or_date) ... ok
+test_post_requires_csrf_token (blogs.tests.BlogTests.test_post_requires_csrf_token) ... ok
+test_public_home_orders_by_date_then_id (blogs.tests.BlogTests.test_public_home_orders_by_date_then_id) ... ok
+test_signup_and_post_only_logout (blogs.tests.BlogTests.test_signup_and_post_only_logout) ... ok
+test_unknown_post_returns_404 (blogs.tests.BlogTests.test_unknown_post_returns_404) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.544s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

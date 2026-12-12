@@ -1,0 +1,13 @@
+{% extends 'blogs/base.html' %}
+{% block title %}注册 · 纸间博客{% endblock %}
+{% block content %}
+  <section class="form-page narrow">
+    <h1>注册</h1>
+    <form method="post" class="editor">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="button" type="submit">创建账号</button>
+    </form>
+    <p>已有账号？<a href="{% url 'login' %}">登录</a></p>
+  </section>
+{% endblock %}
